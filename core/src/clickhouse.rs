@@ -27,6 +27,7 @@ use std::sync::Arc;
 use crate::sql::db_connection_pool::clickhousepool::ClickHouseConnectionPool;
 use crate::sql::db_connection_pool::dbconnection::AsyncDbConnection;
 
+pub(crate) mod dialect;
 #[cfg(feature = "clickhouse-federation")]
 mod federation;
 mod sql_table;

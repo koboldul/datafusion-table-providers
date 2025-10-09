@@ -3,7 +3,6 @@ use datafusion::catalog::Session;
 use datafusion::logical_expr::{LogicalPlan, LogicalPlanBuilder, LogicalTableSource};
 use datafusion::physical_plan::ExecutionPlan;
 use datafusion::sql::sqlparser::ast::VisitMut;
-use datafusion::sql::unparser::Unparser;
 use std::fmt::Display;
 use std::sync::Arc;
 use std::{any::Any, fmt};
@@ -15,6 +14,7 @@ use datafusion::{
     logical_expr::{Expr, TableProviderFilterPushDown, TableType},
 };
 
+use crate::clickhouse::dialect::ClickHouseDialect;
 use crate::sql::sql_provider_datafusion::{default_filter_pushdown, SqlExec};
 use crate::util::table_arg_replace::TableArgReplace;
 
@@ -82,7 +82,7 @@ impl TableProvider for ClickHouseTable {
         limit: Option<usize>,
     ) -> DataFusionResult<Arc<dyn ExecutionPlan>> {
         let logical_plan = self.create_logical_plan(projection, filters, limit)?;
-        let mut sql = Unparser::new(&*self.dialect).plan_to_sql(&logical_plan)?;
+        let mut sql = ClickHouseDialect::new().plan_to_sql(&logical_plan)?;
 
         if let Some(args) = self.args.clone() {
             let args = into_table_args(args);

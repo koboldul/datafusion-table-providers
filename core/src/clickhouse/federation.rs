@@ -1,3 +1,4 @@
+use crate::clickhouse::dialect::ClickHouseDialect;
 use crate::sql::db_connection_pool::dbconnection::{get_schema, Error as DbError};
 use crate::sql::db_connection_pool::{DbConnectionPool, JoinPushDown};
 use crate::sql::sql_provider_datafusion::{get_stream, to_execution_error};
@@ -60,7 +61,7 @@ impl SQLExecutor for ClickHouseTable {
     }
 
     fn dialect(&self) -> Arc<dyn Dialect> {
-        self.dialect.clone()
+        Arc::new(ClickHouseDialect::new())
     }
 
     fn ast_analyzer(&self) -> Option<AstAnalyzer> {
